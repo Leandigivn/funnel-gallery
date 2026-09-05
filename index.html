@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnel Template Gallery — Copy Prompt cho GoHighLevel AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,400;0,500;0,700;0,900;1,400&display=swap" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <div>
+          <div class="brand-name">Funnel Template Gallery</div>
+          <div class="brand-sub">Chọn section → Copy prompt → dán vào GoHighLevel AI Studio</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TITLE -->
+  <section class="intro wrap">
+    <h1>Thư viện <span>Funnel &amp; Section mẫu</span></h1>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="toolbar wrap" id="toolbar">
+    <div class="filters" id="filters"><!-- tabs injected --></div>
+    <div class="search">
+      <input type="search" id="searchInput" placeholder="Tìm section (hero, offer, faq, giá...)" />
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <main class="wrap" id="gallery"><!-- groups injected --></main>
+
+  <footer class="site-footer wrap">
+    <p>Tổng: <span id="countStat"></span> · Thêm template mới bằng cách thêm 1 object vào <code>data/templates.js</code>.</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Đóng">✕</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Đã copy prompt ✓</div>
+
+  <script src="data/templates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

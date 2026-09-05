@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnel Template Gallery — Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/pro.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo"><span class="sq"></span> FUNNEL LIBRARY</div>
+      <div class="topbar-meta" id="mhMeta"></div>
+    </div>
+  </header>
+
+  <!-- MASTHEAD -->
+  <section class="masthead">
+    <span class="mh-eyebrow">Template &amp; Prompt Studio</span>
+    <h1>Funnel &amp; <span class="keep"><em>Section</em> mẫu</span></h1>
+    <p class="mh-sub">Chọn section, copy prompt và dựng landing tương tự trong công cụ AI — nhanh, nhất quán, đúng cấu trúc chuyển đổi.</p>
+  </section>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="filters" id="filters"></div>
+      <div class="search"><input type="search" id="searchInput" placeholder="Tìm section…" /></div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <main class="wrap" id="gallery"></main>
+
+  <footer class="site-footer wrap">
+    <span>Funnel Template Gallery — bản Studio</span>
+    <span>Thêm mẫu mới: 1 object trong <code>data/templates.js</code></span>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Đóng">✕</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><span class="toast-text">Đã copy prompt</span></div>
+
+  <script src="data/templates.js"></script>
+  <script src="assets/pro.js"></script>
+</body>
+</html>

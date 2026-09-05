@@ -1,0 +1,129 @@
+# Funnel Template Gallery — Handoff
+
+> File này để bàn giao ngữ cảnh sang session mới. Mở session Claude Code trong thư mục
+> project và bảo "đọc funnel-gallery/CLAUDE.md và làm tiếp X" là nắm được toàn bộ.
+
+## 1. Dự án là gì
+
+Một trang web tĩnh (thư viện) trưng bày **section/funnel mẫu** dưới dạng ảnh. Mỗi mẫu có
+2 nút **copy prompt** để dán vào công cụ AI dựng landing page.
+
+- **Công cụ AI đích:** **GoHighLevel AI Studio** (prompt viết tối ưu cho công cụ này).
+- **Mục tiêu:** chọn section → copy prompt → dán vào GHL để tạo landing tương tự.
+- Chạy được cả **local** (mở file) lẫn **deploy online** (site tĩnh thuần).
+
+## 2. Hai phiên bản giao diện (dùng CHUNG dữ liệu + ảnh)
+
+| Bản | File | Phong cách |
+|---|---|---|
+| **Brand** | `index.html` + `assets/style.css` + `assets/app.js` | Theo design system Leandigi: nền sáng, header đen, CTA vàng `#FFBC01`, bo góc **0px**, font **Roboto**. |
+| **Studio** | `pro.html` + `assets/pro.css` + `assets/pro.js` | Trắng–đen editorial hiện đại: font **Space Grotesk + Inter**, nhãn mono, card đánh số, điểm nhấn vàng `#FFCE00`. |
+
+Design system Leandigi tham chiếu tại: `../Leandigi brand/leandigi.vn-DESIGN.md`.
+
+## 3. Cấu trúc thư mục
+
+```
+funnel-gallery/
+├── index.html / pro.html      ← 2 trang (Brand / Studio)
+├── assets/
+│   ├── style.css, app.js      ← Brand
+│   └── pro.css, pro.js        ← Studio
+├── data/templates.js          ← DỮ LIỆU DUY NHẤT (cả 2 bản đọc file này)
+└── images/
+    ├── thumbs/                ← ảnh nén ~900px (hiển thị lưới), <slug>.jpg
+    └── full/                  ← ảnh gốc (lightbox), <slug>.<ext>
+```
+
+Ảnh mẫu **gốc** nằm ở `../Template Funnel/` — **giữ nguyên**, chỉ copy sang `images/`.
+Xem thêm quy trình nạp ở mục 4b.
+
+## 4. Mô hình dữ liệu — `data/templates.js`
+
+Hai mảng toàn cục:
+
+```js
+const COLLECTIONS = [ { id, name, theme, desc }, ... ];   // các nhóm funnel (= tab lọc)
+const TEMPLATES   = [ {
+  id, collection,          // collection = COLLECTIONS[].id
+  section,                 // nhãn ngắn (Hero, Pain, Offer...)
+  title,
+  img,  full,              // đường dẫn thumb / ảnh gốc
+  promptStructure,         // prompt "Cấu trúc": có placeholder [ ] + để trống màu brand
+  promptExact,             // prompt "Bản sao": clone y hệt (đủ nội dung, màu, layout)
+}, ... ];
+```
+
+- **Thứ tự tab** = thứ tự trong `COLLECTIONS`. Tab đầu tiên là **mặc định** khi mở trang.
+- Cả tab bar lẫn lưới card render tự động từ 2 mảng này.
+
+### Cách thêm template mới (không cần sửa code)
+1. Bỏ ảnh vào `images/thumbs/<slug>.jpg` và `images/full/<slug>.<ext>`
+   (nén thumb: `sips -s format jpeg -Z 900 "nguồn.jpg" --out "images/thumbs/<slug>.jpg"`).
+2. Thêm 1 object vào `TEMPLATES` (copy 1 khối có sẵn, đổi `img/full/prompt...`).
+3. Nhóm mới thì thêm 1 object vào `COLLECTIONS`.
+
+## 4b. Quy trình NẠP template mới từ `../Template Funnel/`
+
+Thư mục nguồn dùng mô hình inbox:
+```
+../Template Funnel/
+├── _inbox/        ← template MỚI (chưa nạp). Xem ../Template Funnel/_inbox/README.md
+│   └── <ten-nhom>/ 01-hero.jpg, 02-pain.jpg, ..., notes.txt
+└── _imported/     ← ảnh nguồn ĐÃ nạp (lưu trữ): hero, lead01, expert1, checkout, lead-magnet
+```
+Khi user bảo "nạp template mới":
+1. Đọc từng thư mục trong `_inbox/`. Tên thư mục = **nhóm** (trùng nhóm cũ → thêm vào; lạ → tạo
+   collection mới). Tên file `<số>-<loại>.jpg` = thứ tự + loại section. Đọc `notes.txt` nếu có
+   (ngành/brand/màu/ngôn ngữ) để viết prompt chính xác.
+2. Xem ảnh → tạo slug sạch (vd `<nhom>-<loai>` hoặc `<nhom>-N`), copy sang `images/full/`,
+   nén thumb sang `images/thumbs/` (`sips -Z 900`).
+3. Thêm object vào `TEMPLATES` (+ `COLLECTIONS` nếu nhóm mới), viết `promptStructure`
+   (placeholder + màu brand để trống) và `promptExact` (clone chi tiết) theo văn phong mục 6.
+4. Nạp xong: **chuyển thư mục đó từ `_inbox/` sang `_imported/`** để đánh dấu đã xử lý.
+5. Kiểm tra trên `pro.html` (server `python3 -m http.server 8777`).
+
+## 5. Trạng thái hiện tại (tính đến bàn giao)
+
+- **101 template**, **19 nhóm**. Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
+- Các nhóm đang dùng: `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →
+  `feedback` → `expertsec` → `pricing` → `guarantee` → `faq` → `cta` → `webinar` →
+  `quiz` → `popup` → `cart` → `footer`.
+- Đợt nạp mới (77 ảnh) tổ chức theo LOẠI section trên nhiều brand thực chiến
+  (Grüns, IM8, Primal Queen, Hormozi, Mindvalley, King Kong, Mama Bear, MadMuscle,
+  Sell Like Crazy, Cole Gordon, Grounding Well…). Khi trùng loại đã có → gộp vào nhóm cũ:
+  Hero section → `herolib` (nay 19 template), Checkout → `checkout` (nay 3).
+- Prompt "Bản sao" GIỮ NGUYÊN tên brand gốc (theo yêu cầu user) để clone chính xác.
+- Lưu ý ext: vài `full` là `.png` (checkout-hormozi, quiz-madmuscle, lead01-fullpage);
+  thumb luôn `.jpg`.
+
+## 6. Các quyết định đã chốt (giữ nguyên trừ khi được yêu cầu đổi)
+
+- **Không có tab "Tất cả"** — mỗi tab hiện đúng 1 nhóm để tập trung. Mặc định mở
+  **tab đầu tiên** (hiện là Thư viện Hero). Áp dụng CẢ 2 bản (`app.js` + `pro.js`).
+- **Prompt 2 kiểu:** `Cấu trúc` (placeholder + màu brand để trống) và `Bản sao` (clone chi tiết).
+  Prompt viết tiếng Việt, tối ưu GoHighLevel AI Studio, giữ nguyên chữ gốc trong ảnh mẫu.
+- **Chỉ riêng bản Studio (`pro.*`):** lưới **4 cột** (giảm dần 3/2/1), toàn bộ header + masthead +
+  thanh lọc + lưới căn **cùng max-width `1440px`** (biến `--maxw`), nút copy có **icon copy** (SVG),
+  tiêu đề giữ cụm "Section mẫu" không xuống dòng rời (`.keep{white-space:nowrap}`).
+- Bản **Brand** hiện vẫn lưới cũ (3 cột, ~1200px, chưa có icon copy) — CHƯA đồng bộ các tinh
+  chỉnh của Studio. Nếu cần, áp lại tương tự trong `style.css`/`app.js`.
+- Nút "Copy cả funnel" mỗi nhóm: gộp tất cả `promptExact` theo thứ tự để GHL dựng nguyên trang.
+
+## 7. Chạy thử
+
+```bash
+cd "funnel-gallery" && python3 -m http.server 8777
+```
+- Brand: http://localhost:8777/index.html
+- Studio: http://localhost:8777/pro.html
+- Copy dùng Clipboard API + fallback `execCommand` (chạy tốt cả file://). Nếu sửa CSS/JS mà
+  chưa thấy đổi: **Cmd+Shift+R** (hard refresh) vì cache.
+
+## 8. Ghi chú mở rộng (khi quy mô lớn)
+
+Kiến trúc hiện đủ tốt cho **hàng trăm** ảnh nhờ: chỉ render 1 tab + `loading="lazy"`.
+Nên bắt đầu tối ưu khi **1 tab > ~50 card** hoặc **tổng > ~500 template**:
+- Chuyển thumbnail sang **WebP ~500px** (giảm 3–5× dung lượng).
+- Thêm **phân trang / "Xem thêm"** trong tab đông card.
+- Tách prompt khỏi `templates.js` (nạp theo nhóm khi bấm tab) khi file > vài MB.

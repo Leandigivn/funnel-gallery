@@ -71,18 +71,11 @@
         }</div>`;
         return;
       }
-      // Funnel + "Tất cả": 1 lưới liền, vì nhiều loại mới có 1 mẫu (loại đã ghi trên từng thẻ)
-      if (kind === "funnel" && activeFilter === "all") {
-        const order = (t) => colls.indexOf(collById[t.collection]);
-        found.sort((a, b) => order(a) - order(b));
-        body.innerHTML = `<div class="grid">${found.map(cardHTML).join("")}</div>`;
-        return;
-      }
-      body.innerHTML = colls
-        .map((c) => ({ c, items: found.filter((t) => t.collection === c.id) }))
-        .filter((g) => g.items.length)
-        .map(groupHTML)
-        .join("");
+      // "Tất cả": 1 lưới liền theo thứ tự nhóm. Chọn 1 nhóm: thêm tên nhóm + nút copy cả nhóm
+      const order = (t) => colls.indexOf(collById[t.collection]);
+      found.sort((a, b) => order(a) - order(b));
+      const grid = `<div class="grid">${found.map(cardHTML).join("")}</div>`;
+      body.innerHTML = activeFilter === "all" ? grid : groupHead(collById[activeFilter]) + grid;
     }
 
     render();
@@ -111,22 +104,16 @@
       </article>`;
   }
 
-  function groupHTML(g, gi) {
-    const isFunnel = kindOf(g.c) === "funnel"; // các mẫu funnel là trang thay thế nhau, không ghép chung 1 prompt
+  function groupHead(c) {
+    const isFunnel = kindOf(c) === "funnel"; // các mẫu funnel là trang thay thế nhau, không ghép chung 1 prompt
     return `
-      <section class="group">
-        <div class="group-head">
-          <div class="gh-left">
-            ${isFunnel ? "" : `<span class="gh-index">${pad(gi + 1)}</span>`}
-            <div>
-              <h3 class="group-title">${esc(g.c.name)}</h3>
-              <div class="group-theme">${esc(g.c.theme)}</div>
-            </div>
-          </div>
-          ${isFunnel ? "" : `<button class="group-copyall" data-copyall="${g.c.id}">${COPY_ICO} Copy cả nhóm <span>↗</span></button>`}
+      <div class="group-head">
+        <div>
+          <h3 class="group-title">${esc(c.name)}</h3>
+          <div class="group-theme">${esc(c.theme)}</div>
         </div>
-        <div class="grid">${g.items.map(cardHTML).join("")}</div>
-      </section>`;
+        ${isFunnel ? "" : `<button class="group-copyall" data-copyall="${c.id}">${COPY_ICO} Copy cả nhóm <span>↗</span></button>`}
+      </div>`;
   }
 
   gallery.addEventListener("click", (e) => {

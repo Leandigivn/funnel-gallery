@@ -7,12 +7,69 @@
    ========================================================================= */
 
 const COLLECTIONS = [
+  /* ===== FUNNEL: trang hoàn chỉnh, chia theo 10 loại ===== */
   {
-    id: "funnel",
-    name: "Funnel",
-    theme: "Trang hoàn chỉnh từ đầu đến cuối · lead page, sale page, masterclass",
-    desc: "Bộ mẫu funnel nguyên trang, gồm đầy đủ các section từ hero đến chốt.",
+    id: "fn-lead",
+    kind: "funnel",
+    name: "Lead Funnel",
+    theme: "Thu thập thông tin khách hàng tiềm năng",
   },
+  {
+    id: "fn-application",
+    kind: "funnel",
+    name: "Application Funnel",
+    theme: "Đăng ký tư vấn",
+  },
+  {
+    id: "fn-quiz",
+    kind: "funnel",
+    name: "Quiz Funnel",
+    theme: "Phễu khảo sát",
+  },
+  {
+    id: "fn-sale",
+    kind: "funnel",
+    name: "Sale Page Funnel",
+    theme: "Trang bán hàng",
+  },
+  {
+    id: "fn-vsl",
+    kind: "funnel",
+    name: "Video Sale Page Funnel",
+    theme: "Trang bán hàng bằng video",
+  },
+  {
+    id: "fn-tripwire",
+    kind: "funnel",
+    name: "Tripwire Funnel",
+    theme: "Sản phẩm dẫn",
+  },
+  {
+    id: "fn-launch",
+    kind: "funnel",
+    name: "Product Launch Funnel",
+    theme: "Ra mắt sản phẩm mới",
+  },
+  {
+    id: "fn-webinar",
+    kind: "funnel",
+    name: "Webinar Funnel",
+    theme: "Hội thảo trực tuyến",
+  },
+  {
+    id: "fn-autowebinar",
+    kind: "funnel",
+    name: "Auto Webinar Funnel",
+    theme: "Hội thảo trực tuyến tự động hoá",
+  },
+  {
+    id: "fn-challenge",
+    kind: "funnel",
+    name: "Challenge Funnel",
+    theme: "Thử thách nhiều ngày",
+  },
+
+  /* ===== SECTION MẪU ===== */
   {
     id: "herolib",
     name: "Thư viện Hero",
@@ -244,7 +301,7 @@ const TEMPLATES = [
   },
   {
     id: "lead-funnel-1-optin",
-    collection: "funnel",
+    collection: "fn-lead",
     section: "Lead Funnel",
     title: "Lead Funnel 1 — Opt-in tải ebook",
     img: "images/thumbs/lead-funnel-1-optin.jpg",
@@ -254,7 +311,7 @@ const TEMPLATES = [
   },
   {
     id: "lead-funnel-2-optin",
-    collection: "funnel",
+    collection: "fn-lead",
     section: "Lead Funnel",
     title: "Lead Funnel 2 — Opt-in ebook nền tối",
     img: "images/thumbs/lead-funnel-2-optin.jpg",
@@ -264,7 +321,7 @@ const TEMPLATES = [
   },
   {
     id: "lead-funnel-3-optin",
-    collection: "funnel",
+    collection: "fn-lead",
     section: "Lead Funnel",
     title: "Lead Funnel 3 — Opt-in video training",
     img: "images/thumbs/lead-funnel-3-optin.jpg",
@@ -274,7 +331,7 @@ const TEMPLATES = [
   },
   {
     id: "lead-funnel-5-optin",
-    collection: "funnel",
+    collection: "fn-lead",
     section: "Lead Funnel",
     title: "Lead Funnel 5 — Landing ebook dài (cam)",
     img: "images/thumbs/lead-funnel-5-optin.jpg",
@@ -284,7 +341,7 @@ const TEMPLATES = [
   },
   {
     id: "lead-funnel-6-fitness",
-    collection: "funnel",
+    collection: "fn-lead",
     section: "Lead Funnel",
     title: "Lead Funnel 6 — Landing Fitness (đỏ đen)",
     img: "images/thumbs/lead-funnel-6-fitness.jpg",
@@ -294,7 +351,7 @@ const TEMPLATES = [
   },
   {
     id: "lead-funnel-7-universal",
-    collection: "funnel",
+    collection: "fn-lead",
     section: "Lead Funnel",
     title: "Lead Funnel 7 — Landing đa ngành (navy)",
     img: "images/thumbs/lead-funnel-7-universal.jpg",
@@ -304,7 +361,7 @@ const TEMPLATES = [
   },
   {
     id: "application-funnel-1",
-    collection: "funnel",
+    collection: "fn-application",
     section: "Application Funnel",
     title: "Application Funnel 1 — Dịch vụ + bảng giá + form tư vấn",
     img: "images/thumbs/application-funnel-1.jpg",
@@ -314,7 +371,7 @@ const TEMPLATES = [
   },
   {
     id: "application-funnel-2-fitness",
-    collection: "funnel",
+    collection: "fn-application",
     section: "Application Funnel",
     title: "Application Funnel 2 — Coaching 1-1 Fitness (VSL)",
     img: "images/thumbs/application-funnel-2-fitness.jpg",
@@ -324,7 +381,7 @@ const TEMPLATES = [
   },
   {
     id: "application-funnel-3-dai-ly-ctv",
-    collection: "funnel",
+    collection: "fn-application",
     section: "Application Funnel",
     title: "Application Funnel 3 — Tuyển đại lý / CTV",
     img: "images/thumbs/application-funnel-3-dai-ly-ctv.jpg",
@@ -334,7 +391,7 @@ const TEMPLATES = [
   },
   {
     id: "sale-page-funnel-3-sach",
-    collection: "funnel",
+    collection: "fn-sale",
     section: "Sale Page Funnel",
     title: "Sale Page Funnel 3 — Bán sách / sản phẩm vật lý",
     img: "images/thumbs/sale-page-funnel-3-sach.jpg",
@@ -344,7 +401,7 @@ const TEMPLATES = [
   },
   {
     id: "vsl-funnel-5",
-    collection: "funnel",
+    collection: "fn-vsl",
     section: "Video Sale Page Funnel",
     title: "VSL Funnel 5 — Video sale letter đơn giản",
     img: "images/thumbs/vsl-funnel-5.jpg",
@@ -354,7 +411,7 @@ const TEMPLATES = [
   },
   {
     id: "tripwire-book-funnel",
-    collection: "funnel",
+    collection: "fn-tripwire",
     section: "Tripwire Funnel",
     title: "Tripwire — Free Book (tặng sách, khách trả phí ship)",
     img: "images/thumbs/tripwire-book-funnel.jpg",
@@ -364,7 +421,7 @@ const TEMPLATES = [
   },
   {
     id: "product-launch-funnel-1",
-    collection: "funnel",
+    collection: "fn-launch",
     section: "Product Launch Funnel",
     title: "Product Launch 1 — Đăng ký khoá học ra mắt",
     img: "images/thumbs/product-launch-funnel-1.jpg",
@@ -374,7 +431,7 @@ const TEMPLATES = [
   },
   {
     id: "auto-webinar-funnel-1",
-    collection: "funnel",
+    collection: "fn-autowebinar",
     section: "Auto Webinar Funnel",
     title: "Auto Webinar 1 — Đăng ký training miễn phí",
     img: "images/thumbs/auto-webinar-funnel-1.jpg",
@@ -384,7 +441,7 @@ const TEMPLATES = [
   },
   {
     id: "challenge-funnel-5-ngay",
-    collection: "funnel",
+    collection: "fn-challenge",
     section: "Challenge Funnel",
     title: "Challenge — Thử thách 5 ngày",
     img: "images/thumbs/challenge-funnel-5-ngay.jpg",
@@ -394,7 +451,7 @@ const TEMPLATES = [
   },
   {
     id: "lead01-fullpage",
-    collection: "funnel",
+    collection: "story",
     section: "Full page",
     title: "★ Toàn bộ trang Lead 01",
     img: "images/thumbs/lead01-fullpage.jpg",
@@ -404,7 +461,7 @@ const TEMPLATES = [
   },
   {
     id: "expert1-sale",
-    collection: "funnel",
+    collection: "story",
     section: "Sale page",
     title: "★ Sale page chuyên gia (full)",
     img: "images/thumbs/expert1-sale.jpg",
@@ -784,7 +841,7 @@ const TEMPLATES = [
   },
   {
     id: "faq-mindvalley",
-    collection: "funnel",
+    collection: "faq",
     section: "Full page (tham chiếu)",
     title: "★ Mindvalley — Full page Masterclass",
     img: "images/thumbs/faq-mindvalley.jpg",

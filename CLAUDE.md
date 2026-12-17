@@ -85,7 +85,7 @@ Khi user bảo "nạp template mới":
 
 ## 5. Trạng thái hiện tại (tính đến bàn giao)
 
-- **116 template**: **15 funnel** (10 loại, id `fn-*`) + **101 section mẫu** (19 nhóm). Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
+- **117 template**: **16 funnel** (10 loại, id `fn-*`) + **101 section mẫu** (19 nhóm). Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
 - Phần **Funnel** = các trang chụp từ HTML LadiPage, chia 10 loại theo sheet của user. `fn-quiz` và `fn-webinar` CHƯA có mẫu (tab vẫn hiện, ghi 0).
 - `lead01-fullpage`, `expert1-sale` (nhóm `story`), `faq-mindvalley` (nhóm `faq`) là mẫu có từ trước nên nằm ở Section mẫu.
 - Các nhóm Section mẫu: `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →
@@ -102,13 +102,13 @@ Khi user bảo "nạp template mới":
 ## 6. Các quyết định đã chốt (giữ nguyên trừ khi được yêu cầu đổi)
 
 - **Trang chia 2 phần** (`.zone`): Funnel rồi Section mẫu, mỗi phần có bộ lọc + ô tìm RIÊNG (`setupZone` trong `app.js` + `pro.js`). Tab "Tất cả" đứng đầu mỗi phần, nằm trong JS.
-  Ở phần Funnel, "Tất cả" là 1 lưới liền; không có nút copy cả nhóm vì các mẫu là trang thay thế nhau.
+  Trang CHỈ có 2 phần này: không có masthead, "Tất cả" là 1 lưới liền không chia mục con. Tên nhóm + nút copy cả nhóm
+  chỉ hiện khi chọn 1 nhóm; phần Funnel không có nút này vì các mẫu là trang thay thế nhau.
 - Sửa JS/CSS/data thì tăng `?v=` trong `index.html` + `pro.html` để người xem không bị cache bản cũ.
 - **Prompt 2 kiểu:** `Cấu trúc` (placeholder + màu brand để trống) và `Bản sao` (clone chi tiết).
   Prompt viết tiếng Việt, tối ưu GoHighLevel AI Studio, giữ nguyên chữ gốc trong ảnh mẫu.
-- **Chỉ riêng bản Studio (`pro.*`):** lưới **4 cột** (giảm dần 3/2/1), toàn bộ header + masthead +
-  thanh lọc + lưới căn **cùng max-width `1440px`** (biến `--maxw`), nút copy có **icon copy** (SVG),
-  tiêu đề giữ cụm "Section mẫu" không xuống dòng rời (`.keep{white-space:nowrap}`).
+- **Chỉ riêng bản Studio (`pro.*`):** lưới **4 cột** (giảm dần 3/2/1), toàn bộ header +
+  thanh lọc + lưới căn **cùng max-width `1440px`** (biến `--maxw`), nút copy có **icon copy** (SVG).
 - Bản **Brand** hiện vẫn lưới cũ (3 cột, ~1200px, chưa có icon copy) — CHƯA đồng bộ các tinh
   chỉnh của Studio. Nếu cần, áp lại tương tự trong `style.css`/`app.js`.
 - Nút "Copy cả nhóm" (chỉ ở Section mẫu): gộp tất cả `promptExact` của nhóm theo thứ tự.

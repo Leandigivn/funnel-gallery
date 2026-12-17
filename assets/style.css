@@ -34,15 +34,11 @@ a{color:var(--text);text-decoration:none}
 .header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff}
 .brand-mark{font-size:24px;color:var(--yellow);line-height:1}
-.brand-name{font-weight:700;font-size:16px;letter-spacing:.2px;color:#fff}
+.brand-name{margin:0;line-height:1.5;font-weight:700;font-size:16px;letter-spacing:.2px;color:#fff}
 .brand-sub{font-size:12.5px;color:#B7B7B7;font-weight:400}
 .header-cta{font-size:16px;font-weight:500;padding:9px 18px;background:var(--yellow);color:#000;border:0}
 .header-cta:hover{background:var(--yellow-2)}
 
-/* Intro */
-.intro{padding:44px 40px 4px}
-.intro h1{font-size:clamp(30px,5vw,60px);font-weight:700;margin:0 0 14px;line-height:1.1;letter-spacing:-.5px;color:var(--text)}
-.intro h1 span{color:#000;background:var(--yellow);padding:0 10px}
 .lead{color:var(--muted);max-width:760px;font-size:16px;font-weight:400;margin:0 0 28px}
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .how-step{background:var(--surface);border:1px solid var(--line);padding:20px;font-size:14px;font-weight:400;color:var(--text-2)}
@@ -58,7 +54,6 @@ a{color:var(--text);text-decoration:none}
 .zone-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.15;margin:0}
 .zone-head p{color:var(--muted);font-size:16px;font-weight:400;margin:8px 0 0}
 .zone .zone-body{padding-top:28px}
-.zone-body .group:first-child{margin-top:12px}
 #section{background:var(--surface);border-top:2px solid var(--black)}
 .filter-btn .n{font-weight:400;color:var(--muted-2)}
 .filter-btn.active .n{color:#000}
@@ -75,7 +70,6 @@ a{color:var(--text);text-decoration:none}
 .search input:focus{border-color:var(--link);box-shadow:inset 0 0 0 2px rgba(0,0,238,.1)}
 
 /* Group */
-.group{margin:56px 0 8px}
 .group-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--black)}
 .group-title{font-size:24px;font-weight:700;margin:0;color:var(--text)}
 .group-theme{font-size:14px;color:var(--muted);font-weight:400;margin-top:5px}
@@ -128,12 +122,10 @@ a{color:var(--text);text-decoration:none}
   .wrap{padding:0 16px}
   .header-inner{padding:0 16px}
   .brand-sub{display:none}
-  .intro{padding:40px 16px 8px}
   .how-grid{grid-template-columns:1fr}
   .toolbar{top:60px;padding:12px 16px;gap:10px}
   .filters{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
   .filter-btn{flex:0 0 auto;white-space:nowrap}
   .search,.search input{width:100%}
-  .group{margin:40px 0 8px}
   .group-copyall{width:100%}
 }

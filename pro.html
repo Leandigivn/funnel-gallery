@@ -7,14 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/pro.css" />
+  <link rel="stylesheet" href="assets/pro.css?v=2" />
 </head>
 <body>
   <!-- TOPBAR -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="logo"><span class="sq"></span> FUNNEL LIBRARY</div>
-      <div class="topbar-meta" id="mhMeta"></div>
+      <nav class="topbar-nav" aria-label="Các phần trong trang">
+        <a href="#funnel">Funnel <span data-count="funnel"></span></a>
+        <a href="#section">Section mẫu <span data-count="section"></span></a>
+      </nav>
     </div>
   </header>
 
@@ -22,19 +25,39 @@
   <section class="masthead">
     <span class="mh-eyebrow">Template &amp; Prompt Studio</span>
     <h1>Funnel &amp; <span class="keep"><em>Section</em> mẫu</span></h1>
-    <p class="mh-sub">Chọn section, copy prompt và dựng landing tương tự trong công cụ AI — nhanh, nhất quán, đúng cấu trúc chuyển đổi.</p>
+    <p class="mh-sub">Chọn mẫu, copy prompt và dựng landing tương tự trong công cụ AI — nhanh, nhất quán, đúng cấu trúc chuyển đổi.</p>
   </section>
 
-  <!-- TOOLBAR -->
-  <div class="toolbar">
-    <div class="toolbar-inner">
-      <div class="filters" id="filters"></div>
-      <div class="search"><input type="search" id="searchInput" placeholder="Tìm section…" /></div>
+  <!-- 2 PHẦN: FUNNEL + SECTION MẪU (mỗi phần có bộ lọc riêng) -->
+  <main id="gallery">
+  <section class="zone" id="funnel" data-kind="funnel">
+    <div class="zone-head wrap">
+      <h2>Funnel</h2>
+      <p>Trang hoàn chỉnh từ đầu đến cuối, chia theo 10 loại funnel.</p>
     </div>
-  </div>
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="filters" role="group" aria-label="Lọc Funnel"></div>
+        <div class="search"><input type="search" placeholder="Tìm funnel…" aria-label="Tìm funnel…" /></div>
+      </div>
+    </div>
+    <div class="zone-body wrap"></div>
+  </section>
 
-  <!-- GALLERY -->
-  <main class="wrap" id="gallery"></main>
+  <section class="zone" id="section" data-kind="section">
+    <div class="zone-head wrap">
+      <h2>Section mẫu</h2>
+      <p>Từng phần riêng lẻ để ghép vào trang của bạn: hero, bảng giá, FAQ, CTA…</p>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="filters" role="group" aria-label="Lọc Section mẫu"></div>
+        <div class="search"><input type="search" placeholder="Tìm section…" aria-label="Tìm section…" /></div>
+      </div>
+    </div>
+    <div class="zone-body wrap"></div>
+  </section>
+  </main>
 
   <footer class="site-footer wrap">
     <span>Funnel Template Gallery — bản Studio</span>
@@ -51,7 +74,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast"><span class="toast-text">Đã copy prompt</span></div>
 
-  <script src="data/templates.js"></script>
-  <script src="assets/pro.js"></script>
+  <script src="data/templates.js?v=2"></script>
+  <script src="assets/pro.js?v=2"></script>
 </body>
 </html>

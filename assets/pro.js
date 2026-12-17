@@ -1,46 +1,93 @@
 /* ===== Funnel Template Gallery — PRO logic ===== */
 (function () {
   const gallery = document.getElementById("gallery");
-  const filters = document.getElementById("filters");
-  const searchInput = document.getElementById("searchInput");
   const toast = document.getElementById("toast");
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
   const lbCap = document.getElementById("lbCap");
-  const meta = document.getElementById("mhMeta");
 
-  let activeFilter = "all"; // mặc định mở tab đầu tiên (Tất cả)
-  let query = "";
   const collById = Object.fromEntries(COLLECTIONS.map((c) => [c.id, c]));
-  if (meta) meta.textContent = TEMPLATES.length + " sections · " + COLLECTIONS.length + " funnels";
+  const kindOf = (c) => c.kind || "section"; // "funnel" hoặc "section"
+  const countOf = (kind) => TEMPLATES.filter((t) => kindOf(collById[t.collection]) === kind).length;
+  document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = countOf(el.dataset.count)));
 
-  const tabs = [{ id: "all", name: "Tất cả" }, ...COLLECTIONS.map((c) => ({ id: c.id, name: c.name.split("—")[0].trim() }))];
-  filters.innerHTML = tabs
-    .map((t) => `<button class="filter-btn${t.id === activeFilter ? " active" : ""}" data-filter="${t.id}">${t.name}</button>`)
-    .join("");
-  const centerTab = (btn) => btn && btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  filters.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    activeFilter = btn.dataset.filter;
-    [...filters.children].forEach((b) => b.classList.toggle("active", b === btn));
-    centerTab(btn);
-    render();
-  });
+  /* ---- Mỗi phần (.zone) tự giữ bộ lọc + ô tìm kiếm của riêng nó ---- */
+  function setupZone(zone) {
+    const kind = zone.dataset.kind;
+    const bar = zone.querySelector(".toolbar");
+    const filters = zone.querySelector(".filters");
+    const searchInput = zone.querySelector(".search input");
+    const body = zone.querySelector(".zone-body");
+    const colls = COLLECTIONS.filter((c) => kindOf(c) === kind);
+    const items = TEMPLATES.filter((t) => kindOf(collById[t.collection]) === kind);
+    let activeFilter = "all";
+    let query = "";
 
-  searchInput.addEventListener("input", (e) => {
-    query = e.target.value.trim().toLowerCase();
-    render();
-  });
+    const tabName = (c) => (kind === "funnel" ? c.name.replace(/ Funnel$/, "") : c.name.split("—")[0].trim());
+    const tabs = [
+      { id: "all", name: "Tất cả", n: items.length },
+      ...colls.map((c) => ({ id: c.id, name: tabName(c), n: items.filter((t) => t.collection === c.id).length })),
+    ];
+    filters.innerHTML = tabs
+      .map(
+        (t) =>
+          `<button class="filter-btn${t.id === activeFilter ? " active" : ""}" data-filter="${t.id}" aria-pressed="${t.id === activeFilter}">${esc(t.name)} <span class="n">${t.n}</span></button>`
+      )
+      .join("");
 
-  function matches(t) {
-    if (activeFilter !== "all" && t.collection !== activeFilter) return false;
-    if (query) {
-      const hay = (t.title + " " + t.section + " " + collById[t.collection].name).toLowerCase();
-      if (!hay.includes(query)) return false;
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      [...filters.children].forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", b === btn);
+      });
+      filters.scrollTo({ left: btn.offsetLeft - (filters.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+      update();
+    });
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      update();
+    });
+
+    // Đang cuộn sâu mà lọc lại thì về đầu danh sách, tránh rơi sang phần kế bên
+    function update() {
+      render();
+      const gap = body.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+      if (gap < 0) window.scrollBy({ top: gap, behavior: "instant" });
     }
-    return true;
+
+    function matches(t) {
+      if (activeFilter !== "all" && t.collection !== activeFilter) return false;
+      return !query || (t.title + " " + t.section + " " + collById[t.collection].name).toLowerCase().includes(query);
+    }
+
+    function render() {
+      const found = items.filter(matches);
+      if (!found.length) {
+        body.innerHTML = `<div class="empty">${
+          query ? `Không có mẫu nào khớp “${esc(query)}”.` : `Chưa có mẫu nào cho ${esc(collById[activeFilter].name)}.`
+        }</div>`;
+        return;
+      }
+      // Funnel + "Tất cả": 1 lưới liền, vì nhiều loại mới có 1 mẫu (loại đã ghi trên từng thẻ)
+      if (kind === "funnel" && activeFilter === "all") {
+        const order = (t) => colls.indexOf(collById[t.collection]);
+        found.sort((a, b) => order(a) - order(b));
+        body.innerHTML = `<div class="grid">${found.map(cardHTML).join("")}</div>`;
+        return;
+      }
+      body.innerHTML = colls
+        .map((c) => ({ c, items: found.filter((t) => t.collection === c.id) }))
+        .filter((g) => g.items.length)
+        .map(groupHTML)
+        .join("");
+    }
+
+    render();
   }
+
   const pad = (n) => String(n).padStart(2, "0");
   const COPY_ICO =
     '<svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
@@ -64,35 +111,22 @@
       </article>`;
   }
 
-  function render() {
-    const groups = COLLECTIONS.map((c) => ({
-      c,
-      items: TEMPLATES.filter((t) => t.collection === c.id && matches(t)),
-    })).filter((g) => g.items.length);
-
-    if (!groups.length) {
-      gallery.innerHTML = `<div class="empty">Không tìm thấy section nào khớp.</div>`;
-      return;
-    }
-
-    gallery.innerHTML = groups
-      .map(
-        (g, gi) => `
+  function groupHTML(g, gi) {
+    const isFunnel = kindOf(g.c) === "funnel"; // các mẫu funnel là trang thay thế nhau, không ghép chung 1 prompt
+    return `
       <section class="group">
         <div class="group-head">
           <div class="gh-left">
-            <span class="gh-index">${pad(gi + 1)}</span>
+            ${isFunnel ? "" : `<span class="gh-index">${pad(gi + 1)}</span>`}
             <div>
-              <h2 class="group-title">${esc(g.c.name)}</h2>
+              <h3 class="group-title">${esc(g.c.name)}</h3>
               <div class="group-theme">${esc(g.c.theme)}</div>
             </div>
           </div>
-          <button class="group-copyall" data-copyall="${g.c.id}">${COPY_ICO} Copy cả funnel <span>↗</span></button>
+          ${isFunnel ? "" : `<button class="group-copyall" data-copyall="${g.c.id}">${COPY_ICO} Copy cả nhóm <span>↗</span></button>`}
         </div>
         <div class="grid">${g.items.map(cardHTML).join("")}</div>
-      </section>`
-      )
-      .join("");
+      </section>`;
   }
 
   gallery.addEventListener("click", (e) => {
@@ -112,7 +146,7 @@
       const combined =
         `# ${coll.name}\n${coll.desc}\n\nDựng lần lượt các section sau (giữ đúng thứ tự), cùng một tông thiết kế thống nhất:\n\n` +
         items.map((t, i) => `\n===== SECTION ${i + 1}: ${t.section} — ${t.title} =====\n${t.promptExact}`).join("\n");
-      doCopy(combined, allbtn, "Đã copy toàn bộ funnel");
+      doCopy(combined, allbtn, "Đã copy cả nhóm");
     }
   });
 
@@ -163,6 +197,5 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  render();
-  centerTab(filters.querySelector(".filter-btn.active"));
+  document.querySelectorAll(".zone").forEach(setupZone);
 })();

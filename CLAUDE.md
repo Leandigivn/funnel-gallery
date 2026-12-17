@@ -43,7 +43,7 @@ Xem thêm quy trình nạp ở mục 4b.
 Hai mảng toàn cục:
 
 ```js
-const COLLECTIONS = [ { id, name, theme, desc }, ... ];   // các nhóm funnel (= tab lọc)
+const COLLECTIONS = [ { id, kind, name, theme, desc }, ... ];   // nhóm (= tab lọc). kind:"funnel" → phần Funnel; không có kind → Section mẫu
 const TEMPLATES   = [ {
   id, collection,          // collection = COLLECTIONS[].id
   section,                 // nhãn ngắn (Hero, Pain, Offer...)
@@ -54,7 +54,7 @@ const TEMPLATES   = [ {
 }, ... ];
 ```
 
-- **Thứ tự tab** = thứ tự trong `COLLECTIONS`. Tab "Tất cả" luôn đứng trước và là **mặc định** khi mở trang.
+- **Thứ tự tab** = thứ tự trong `COLLECTIONS`. Tab "Tất cả" luôn đứng trước và là **mặc định** ở mỗi phần.
 - Cả tab bar lẫn lưới card render tự động từ 2 mảng này.
 
 ### Cách thêm template mới (không cần sửa code)
@@ -85,9 +85,10 @@ Khi user bảo "nạp template mới":
 
 ## 5. Trạng thái hiện tại (tính đến bàn giao)
 
-- **116 template**, **20 nhóm**. Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
-- Tab `funnel` (ngay sau "Tất cả") chứa các mẫu NGUYÊN TRANG: `lead-funnel-1/2/3/5/6/7-*`, `application-funnel-1/2/3*`, `sale-page-funnel-3-sach`, `vsl-funnel-5`, `tripwire-book-funnel`, `product-launch-funnel-1`, `auto-webinar-funnel-1`, `challenge-funnel-5-ngay` (chụp từ HTML LadiPage), `lead01-fullpage`, `expert1-sale`, `faq-mindvalley`.
-- Các nhóm đang dùng: `funnel` → `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →
+- **116 template**: **15 funnel** (10 loại, id `fn-*`) + **101 section mẫu** (19 nhóm). Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
+- Phần **Funnel** = các trang chụp từ HTML LadiPage, chia 10 loại theo sheet của user. `fn-quiz` và `fn-webinar` CHƯA có mẫu (tab vẫn hiện, ghi 0).
+- `lead01-fullpage`, `expert1-sale` (nhóm `story`), `faq-mindvalley` (nhóm `faq`) là mẫu có từ trước nên nằm ở Section mẫu.
+- Các nhóm Section mẫu: `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →
   `feedback` → `expertsec` → `pricing` → `guarantee` → `faq` → `cta` → `webinar` →
   `quiz` → `popup` → `cart` → `footer`.
 - Đợt nạp mới (77 ảnh) tổ chức theo LOẠI section trên nhiều brand thực chiến
@@ -100,8 +101,9 @@ Khi user bảo "nạp template mới":
 
 ## 6. Các quyết định đã chốt (giữ nguyên trừ khi được yêu cầu đổi)
 
-- **Tab "Tất cả" đứng đầu** và mở mặc định, hiện mọi nhóm theo thứ tự `COLLECTIONS`; các tab sau
-  mỗi tab hiện đúng 1 nhóm. Tab này nằm trong JS, không phải 1 object trong `COLLECTIONS`. Áp dụng CẢ 2 bản (`app.js` + `pro.js`).
+- **Trang chia 2 phần** (`.zone`): Funnel rồi Section mẫu, mỗi phần có bộ lọc + ô tìm RIÊNG (`setupZone` trong `app.js` + `pro.js`). Tab "Tất cả" đứng đầu mỗi phần, nằm trong JS.
+  Ở phần Funnel, "Tất cả" là 1 lưới liền; không có nút copy cả nhóm vì các mẫu là trang thay thế nhau.
+- Sửa JS/CSS/data thì tăng `?v=` trong `index.html` + `pro.html` để người xem không bị cache bản cũ.
 - **Prompt 2 kiểu:** `Cấu trúc` (placeholder + màu brand để trống) và `Bản sao` (clone chi tiết).
   Prompt viết tiếng Việt, tối ưu GoHighLevel AI Studio, giữ nguyên chữ gốc trong ảnh mẫu.
 - **Chỉ riêng bản Studio (`pro.*`):** lưới **4 cột** (giảm dần 3/2/1), toàn bộ header + masthead +
@@ -109,7 +111,7 @@ Khi user bảo "nạp template mới":
   tiêu đề giữ cụm "Section mẫu" không xuống dòng rời (`.keep{white-space:nowrap}`).
 - Bản **Brand** hiện vẫn lưới cũ (3 cột, ~1200px, chưa có icon copy) — CHƯA đồng bộ các tinh
   chỉnh của Studio. Nếu cần, áp lại tương tự trong `style.css`/`app.js`.
-- Nút "Copy cả funnel" mỗi nhóm: gộp tất cả `promptExact` theo thứ tự để GHL dựng nguyên trang.
+- Nút "Copy cả nhóm" (chỉ ở Section mẫu): gộp tất cả `promptExact` của nhóm theo thứ tự.
 
 ## 7. Chạy thử
 

@@ -9,14 +9,14 @@
   const lbCap = document.getElementById("lbCap");
   const countStat = document.getElementById("countStat");
 
-  let activeFilter = COLLECTIONS[0].id; // mặc định mở tab đầu tiên (Thư viện Hero)
+  let activeFilter = "all"; // mặc định mở tab đầu tiên (Tất cả)
   let query = "";
 
   const collById = Object.fromEntries(COLLECTIONS.map((c) => [c.id, c]));
   countStat.textContent = TEMPLATES.length + " section mẫu · " + COLLECTIONS.length + " funnel";
 
   /* ---- Filter tabs ---- */
-  const tabs = COLLECTIONS.map((c) => ({ id: c.id, name: c.name.split("—")[0].trim() }));
+  const tabs = [{ id: "all", name: "Tất cả" }, ...COLLECTIONS.map((c) => ({ id: c.id, name: c.name.split("—")[0].trim() }))];
   filters.innerHTML = tabs
     .map(
       (t) =>
@@ -39,7 +39,7 @@
 
   /* ---- Render ---- */
   function matches(t) {
-    if (t.collection !== activeFilter) return false;
+    if (activeFilter !== "all" && t.collection !== activeFilter) return false;
     if (query) {
       const hay = (t.title + " " + t.section + " " + collById[t.collection].name).toLowerCase();
       if (!hay.includes(query)) return false;

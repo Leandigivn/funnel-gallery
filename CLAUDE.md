@@ -54,7 +54,7 @@ const TEMPLATES   = [ {
 }, ... ];
 ```
 
-- **Thứ tự tab** = thứ tự trong `COLLECTIONS`. Tab đầu tiên là **mặc định** khi mở trang.
+- **Thứ tự tab** = thứ tự trong `COLLECTIONS`. Tab "Tất cả" luôn đứng trước và là **mặc định** khi mở trang.
 - Cả tab bar lẫn lưới card render tự động từ 2 mảng này.
 
 ### Cách thêm template mới (không cần sửa code)
@@ -85,8 +85,9 @@ Khi user bảo "nạp template mới":
 
 ## 5. Trạng thái hiện tại (tính đến bàn giao)
 
-- **101 template**, **19 nhóm**. Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
-- Các nhóm đang dùng: `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →
+- **116 template**, **20 nhóm**. Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
+- Tab `funnel` (ngay sau "Tất cả") chứa các mẫu NGUYÊN TRANG: `lead-funnel-1/2/3/5/6/7-*`, `application-funnel-1/2/3*`, `sale-page-funnel-3-sach`, `vsl-funnel-5`, `tripwire-book-funnel`, `product-launch-funnel-1`, `auto-webinar-funnel-1`, `challenge-funnel-5-ngay` (chụp từ HTML LadiPage), `lead01-fullpage`, `expert1-sale`, `faq-mindvalley`.
+- Các nhóm đang dùng: `funnel` → `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →
   `feedback` → `expertsec` → `pricing` → `guarantee` → `faq` → `cta` → `webinar` →
   `quiz` → `popup` → `cart` → `footer`.
 - Đợt nạp mới (77 ảnh) tổ chức theo LOẠI section trên nhiều brand thực chiến
@@ -99,8 +100,8 @@ Khi user bảo "nạp template mới":
 
 ## 6. Các quyết định đã chốt (giữ nguyên trừ khi được yêu cầu đổi)
 
-- **Không có tab "Tất cả"** — mỗi tab hiện đúng 1 nhóm để tập trung. Mặc định mở
-  **tab đầu tiên** (hiện là Thư viện Hero). Áp dụng CẢ 2 bản (`app.js` + `pro.js`).
+- **Tab "Tất cả" đứng đầu** và mở mặc định, hiện mọi nhóm theo thứ tự `COLLECTIONS`; các tab sau
+  mỗi tab hiện đúng 1 nhóm. Tab này nằm trong JS, không phải 1 object trong `COLLECTIONS`. Áp dụng CẢ 2 bản (`app.js` + `pro.js`).
 - **Prompt 2 kiểu:** `Cấu trúc` (placeholder + màu brand để trống) và `Bản sao` (clone chi tiết).
   Prompt viết tiếng Việt, tối ưu GoHighLevel AI Studio, giữ nguyên chữ gốc trong ảnh mẫu.
 - **Chỉ riêng bản Studio (`pro.*`):** lưới **4 cột** (giảm dần 3/2/1), toàn bộ header + masthead +
@@ -122,7 +123,7 @@ cd "funnel-gallery" && python3 -m http.server 8777
 
 ## 8. Ghi chú mở rộng (khi quy mô lớn)
 
-Kiến trúc hiện đủ tốt cho **hàng trăm** ảnh nhờ: chỉ render 1 tab + `loading="lazy"`.
+Kiến trúc hiện đủ tốt cho **hàng trăm** ảnh nhờ: `loading="lazy"` (tab "Tất cả" render mọi card).
 Nên bắt đầu tối ưu khi **1 tab > ~50 card** hoặc **tổng > ~500 template**:
 - Chuyển thumbnail sang **WebP ~500px** (giảm 3–5× dung lượng).
 - Thêm **phân trang / "Xem thêm"** trong tab đông card.

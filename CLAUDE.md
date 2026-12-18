@@ -85,8 +85,8 @@ Khi user bảo "nạp template mới":
 
 ## 5. Trạng thái hiện tại (tính đến bàn giao)
 
-- **120 template**: **19 funnel** (10 loại, id `fn-*`) + **101 section mẫu** (19 nhóm). Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
-- Phần **Funnel** = các trang chụp từ HTML LadiPage, chia 10 loại theo sheet của user. `fn-quiz` CHƯA có mẫu (tab vẫn hiện, ghi 0).
+- **126 template**: **21 funnel** (11 loại, id `fn-*`) + **105 section mẫu** (19 nhóm). Đã bỏ 2 tab funnel-level `lead01` và `expert1` khỏi thanh lọc; các mẫu bên trong đã được gộp vào nhóm section tương ứng.
+- Phần **Funnel** = các trang chụp từ HTML LadiPage, chia 10 loại theo sheet của user, cộng loại thứ 11 `fn-ecom` (E-commerce Funnel, bộ VELIA). `fn-quiz` CHƯA có mẫu (tab vẫn hiện, ghi 0).
 - 3 mẫu `vsl-khung-men-ca-phe`, `webinar-dem-nguoc-ban-cong`, `webinar-san-khau-chup-mon` là trang TỰ DỰNG lại từ cấu trúc mẫu Pinterest (cột Note của sheet), đổi sản phẩm + nội dung + giao diện; ảnh từ Unsplash. File HTML gốc ở `../template-preview/pinterest-remake/`.
 - `lead01-fullpage`, `expert1-sale` (nhóm `story`), `faq-mindvalley` (nhóm `faq`) là mẫu có từ trước nên nằm ở Section mẫu.
 - Các nhóm Section mẫu: `herolib` → `checkout` → `leadmagnet` → `problem` → `story` → `usp` → `compare` → `prooftrust` →

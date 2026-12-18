@@ -24,12 +24,22 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);l
 /* Topbar */
 .topbar{border-bottom:1px solid var(--ink);background:var(--paper)}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
-.logo{margin:0;display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em}
 .logo .sq{width:16px;height:16px;background:var(--accent);display:inline-block}
 .topbar-nav{display:flex;gap:24px;font-family:var(--disp);font-size:14px;font-weight:600}
 .topbar-nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .topbar-nav a:hover{border-color:var(--accent)}
 .topbar-nav span,.filter-btn .n{color:var(--gray);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Masthead */
+.masthead{max-width:var(--maxw);margin:0 auto;padding:70px var(--pad) 40px;border-bottom:1px solid var(--line)}
+.mh-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.mh-eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+.masthead h1{font-family:var(--disp);font-weight:700;font-size:clamp(38px,7vw,86px);line-height:.98;letter-spacing:-.02em;margin:20px 0 22px;max-width:14ch}
+.masthead h1 .keep{white-space:nowrap}
+.masthead h1 em{font-style:normal;position:relative}
+.masthead h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.28em;background:var(--accent);z-index:-1}
+.mh-sub{color:var(--gray);font-size:17px;max-width:56ch;margin:0}
 
 /* Zones: Funnel (nền trắng) + Section mẫu (nền xám nhạt) */
 .zone{padding-bottom:88px}
@@ -115,9 +125,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);l
 .toast::before{content:"";width:10px;height:10px;background:var(--accent)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media(max-width:1023px){.wrap,.topbar-inner,.toolbar-inner,.site-footer{padding-left:24px;padding-right:24px}}
+@media(max-width:1023px){.wrap,.topbar-inner,.masthead,.toolbar-inner,.site-footer{padding-left:24px;padding-right:24px}}
 @media(max-width:767px){
-  .wrap,.topbar-inner,.toolbar-inner,.site-footer{padding-left:16px;padding-right:16px}
+  .wrap,.topbar-inner,.masthead,.toolbar-inner,.site-footer{padding-left:16px;padding-right:16px}
+  .masthead{padding-top:44px}
   .topbar-nav{gap:16px;font-size:13px}
   .logo{font-size:13px;gap:8px}
   .zone{padding-bottom:56px}

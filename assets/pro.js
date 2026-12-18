@@ -88,8 +88,9 @@
   function cardHTML(t, i) {
     return `
       <article class="card">
-        <div class="card-thumb" data-full="${t.full}" data-cap="${esc(collById[t.collection].name)} · ${esc(t.title)}">
+        <div class="card-thumb" data-id="${t.id}" data-full="${t.full}" data-cap="${esc(collById[t.collection].name)} · ${esc(t.title)}">
           <span class="idx">${pad(i + 1)}</span>
+          ${t.pages ? `<span class="pages-badge">${t.pages.length} trang</span>` : ""}
           <img loading="lazy" src="${t.img}" alt="${esc(t.title)}" />
           <span class="zoom">Xem lớn</span>
         </div>
@@ -118,7 +119,7 @@
 
   gallery.addEventListener("click", (e) => {
     const thumb = e.target.closest(".card-thumb");
-    if (thumb) return openLightbox(thumb.dataset.full, thumb.dataset.cap);
+    if (thumb) return openLightbox(thumb.dataset.full, thumb.dataset.cap, (TEMPLATES.find((x) => x.id === thumb.dataset.id) || {}).pages);
 
     const cbtn = e.target.closest(".copy-btn");
     if (cbtn) {
@@ -169,8 +170,28 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
   }
 
-  function openLightbox(src, cap) {
-    lbImg.src = src; lbCap.textContent = cap || "";
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
+  let lbPages = null, lbIdx = 0, lbBase = "";
+  function showPage() {
+    const p = lbPages[lbIdx];
+    lbImg.src = p.full;
+    lbCap.textContent = `${lbBase} · Trang ${lbIdx + 1}/${lbPages.length}: ${p.label}`;
+    lbPrev.disabled = lbIdx === 0;
+    lbNext.disabled = lbIdx === lbPages.length - 1;
+  }
+  function stepPage(d) {
+    if (!lbPages) return;
+    const n = lbIdx + d;
+    if (n < 0 || n >= lbPages.length) return;
+    lbIdx = n; showPage();
+  }
+  lbPrev.addEventListener("click", () => stepPage(-1));
+  lbNext.addEventListener("click", () => stepPage(1));
+  function openLightbox(src, cap, pages) {
+    lbBase = cap || ""; lbPages = pages && pages.length > 1 ? pages : null;
+    lightbox.classList.toggle("multi", !!lbPages);
+    if (lbPages) { lbIdx = 0; showPage(); } else { lbImg.src = src; lbCap.textContent = lbBase; }
     lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false");
   }
   function closeLightbox() {
@@ -178,7 +199,12 @@
   }
   document.getElementById("lbClose").addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") stepPage(-1);
+    if (e.key === "ArrowRight") stepPage(1);
+  });
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,400;0,500;0,700;0,900;1,400&display=swap" />
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
 </head>
 <body>
   <!-- HEADER -->
@@ -62,14 +62,16 @@
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lbClose" aria-label="Đóng">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Trang trước">‹</button>
     <img id="lbImg" src="" alt="" />
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Trang sau">›</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
   <!-- TOAST -->
   <div class="toast" id="toast">Đã copy prompt ✓</div>
 
-  <script src="data/templates.js?v=6"></script>
-  <script src="assets/app.js?v=3"></script>
+  <script src="data/templates.js?v=7"></script>
+  <script src="assets/app.js?v=4"></script>
 </body>
 </html>

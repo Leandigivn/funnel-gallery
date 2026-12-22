@@ -125,6 +125,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);l
 .lb-prev{left:18px}.lb-next{right:18px}
 @media (max-width:640px){.lb-nav{top:auto;bottom:22px;transform:none;width:60px;height:48px}.lb-prev{left:calc(50% - 68px)}.lb-next{right:calc(50% - 68px)}}
 .pages-badge{position:absolute;top:10px;right:10px;z-index:2;background:var(--accent);color:#000;font:600 11px/1 var(--disp);padding:6px 8px}
+/* Funnel nhieu trang: re chuot thi trang 2 truot vao; man hinh cam ung tu luan phien */
+.card-thumb.multi .pages-badge{top:auto;right:auto;left:10px;bottom:10px}
+.card-thumb.multi img.p2{position:absolute;inset:0;transform:translateX(100%)}
+.card:hover .card-thumb.multi img.p2{transform:none}
+@media(hover:none){.card .card-thumb.multi img.p2,.card:hover .card-thumb.multi img.p2{transform:translateX(100%);animation:p2-slide 7s ease infinite}}
+@media(hover:none) and (prefers-reduced-motion:reduce){.card .card-thumb.multi img.p2{animation:none}}
+@keyframes p2-slide{0%,45%{transform:translateX(100%)}52%,93%{transform:none}100%{transform:translateX(100%)}}
 .lb-cap{margin-top:16px;color:#cfcfcf;font-family:var(--disp);font-size:13px;letter-spacing:.03em}
 
 /* Toast */

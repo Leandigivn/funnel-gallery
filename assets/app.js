@@ -85,10 +85,11 @@
   function cardHTML(t) {
     return `
       <article class="card" data-id="${t.id}">
-        <div class="card-thumb" data-id="${t.id}" data-full="${t.full}" data-cap="${esc(collById[t.collection].name)} · ${esc(t.title)}">
+        <div class="card-thumb${t.pages ? " multi" : ""}" data-id="${t.id}" data-full="${t.full}" data-cap="${esc(collById[t.collection].name)} · ${esc(t.title)}">
           <span class="section-badge">${esc(t.section)}</span>
           ${t.pages ? `<span class="pages-badge">${t.pages.length} trang</span>` : ""}
           <img loading="lazy" src="${t.img}" alt="${esc(t.title)}" />
+          ${t.pages ? `<img class="p2" loading="lazy" src="${t.pages[1].full.replace("/full/", "/thumbs/")}" alt="${esc(t.pages[1].label)}" />` : ""}
           <span class="zoom">🔍 Xem lớn</span>
         </div>
         <div class="card-body">
